@@ -5,13 +5,17 @@
 **Topics**
 ------------
 
- - Topic 1
+ - Install and start kermit for serial terminal
  - Topic 2
 
-> **Tip:** Check out the [<i class="icon-upload"></i> Publish a document](#publish-a-document) section for a description of the different output formats.
-
-**Topic1**
+**Install and start kermit for serial terminal**
 -------------
+- **Introduction**
+
+    Kermit is a communications software for serial and network connections. It can be easily used by change it's initialization file, .kermrc.
+- **Related parts of our lab**
+
+    Make sure to change its initialization file, .kermrc, in home directory before we start kermit. After changing it, we can use `$ sudo kermit -c` to start kermit.
 
 **Topic2**
 -------------
