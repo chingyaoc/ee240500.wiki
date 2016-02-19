@@ -5,11 +5,20 @@
 **Topics**
 ------------
 
+ - Introduce Kernel and Rootfs
  - Introduce Kermit 
  - Introduce U-boot 
  - Introduce TFTP Server
- - Install kernel and rootfs to SD card
- - Login and configure network for Nitrogen6X
+
+**Introduce Kernel and Rootfs**
+-------------
+- **Introduction**    
+    The **kernel** is the essential center of a computer operating system, the core that provides basic services for all other parts of the operating system.  
+    **Rootfs** stands for Root Fils System, which contains very critical files and a small, infrequently modified filesystem has a better chance of not getting corrupted.
+        
+- **Related parts of our lab**        
+    The first method will download kernel and ramdisk rootfs with **tftp** from the host and boot into the kernel.       
+    The second method retrieve a kernel from **micro SD card** and boot with a filesystem also in micro SD.
 
 **Introduce kermit**
 -------------
@@ -28,26 +37,12 @@
     1. Prepare new U-boot and scripts in micro SD (u-boot.nitrogen6q, 6x_upgrade) 
     2. Test USB OTG port and connection (adjust SW2)
   
-    Then, Connect board with a serial terminal, starting **imx_usb** and run a temporary U-boot. We need to terminal screen here, `T-host` and `T-kermit`. Before install U-boot on board’s NAND flash, we need to erase it first then install and update the new U-boot. Disconnect the USB OTG (switch SW2 off) and test the new U-boot.
+    Then, Connect board with a serial terminal, starting **imx_usb** and run a temporary U-boot. 
 
 **Introduce TFTP Server**
 -------------
 - **Introduction**           
     TFTP stands for Trivial File Transfer Protocol, a simple file transfer protocol which allows a client to get from or put a file onto a remote host.
 - **Related parts of our lab**        
-     we install a tftp server on the Ubuntu host, serving kernel and Ramdisk rootfs files on the tftp server. Then we download kernel and rootfs(uImage, uImage.dtb, uramdisk.img) ,setting U-boot environment for internet access. Do not forget to modify host's IP in setting steps.
-
-**Install kernel and rootfs to SD card**
--------------
-- **Introduction**    
-    We use **SD card** as a medium to transfer **kernel** and  **rootfs** to board.      
-- **Related parts of our lab**        
-    We need to unmounts and delete all partition first, creating partitions and put kernel and rootfs into SD card. Then we take out the SD card and plug into the board. Seeing a login prompt `nitrogen6x login :` means you success.
-
-**Login and configure network for Nitrogen6X**
--------------
-- **Introduction**    
-    Login with root and check the network IP of the board.      
-- **Related parts of our lab**        
-    `ifconfig` can be used to check the network informations.   
-    We can even telnet PTT after this step!
+     we install a tftp server on the Ubuntu host, serving kernel and Ramdisk rootfs files on the tftp server.      
+     In the first method, we download kernel and rootfs(uImage, uImage.dtb, uramdisk.img) with tftp, setting U-boot environment for internet access. 
