@@ -38,8 +38,10 @@
 
 **Install kernel and rootfs to SD card**
 -------------
-- **Introduction**         
+- **Introduction**    
+    We use **SD card** as a medium to transfer **kernel** and  **rootfs** to board.      
 - **Related parts of our lab**        
+    We need to unmounts and delete all partition first, creating partitions and put kernel and rootfs into SD card. Then we take out the SD card and plug into the board. Seeing a login prompt `nitrogen6x login :` means you success.
 
 **Topic2**
 -------------
