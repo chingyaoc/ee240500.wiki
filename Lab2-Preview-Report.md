@@ -7,6 +7,7 @@
 
  - Install and start kermit for serial terminal
  - Install/Update U-boot to Nitrogen6X
+ - Setup TFTP Server and Setup U-boot internet configuration
 
 **Install and start kermit for serial terminal**
 -------------
@@ -25,9 +26,17 @@
 
 - **Related parts of our lab**
 
-**Topic2**
+    Before install U-boot on the board’s Flash memory, we should do the following two steps.
+    1. Prepare new U-boot and scripts in micro SD (u-boot.nitrogen6q, 6x_upgrade)
+    2. Test USB OTG port and connection (adjust SW2)
+
+    Then, Connect board with a serial terminal, starting **imx_usb** and run a temporary U-boot. We need to terminal screen here, `T-host` and `T-kermit`. Before install U-boot on board’s NAND flash, we need to erase it first then install and update the new U-boot. Disconnect the USB OTG (switch SW2 off) and test the new U-boot.
+
+**Setup TFTP Server and Setup U-boot internet configuration**
 -------------
 - **Introduction**
+
+
 - **Related parts of our lab**
 
 **Topic2**
