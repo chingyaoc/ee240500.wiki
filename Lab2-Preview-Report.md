@@ -9,6 +9,7 @@
  - Install/Update U-boot to Nitrogen6X
  - Setup TFTP Server and Setup U-boot internet configuration
  - Install kernel and rootfs to SD card
+ - Login and configure network for Nitrogen6X
 
 **Install and start kermit for serial terminal**
 -------------
@@ -43,7 +44,10 @@
 - **Related parts of our lab**        
     We need to unmounts and delete all partition first, creating partitions and put kernel and rootfs into SD card. Then we take out the SD card and plug into the board. Seeing a login prompt `nitrogen6x login :` means you success.
 
-**Topic2**
+**Login and configure network for Nitrogen6X**
 -------------
-- **Introduction**         
+- **Introduction**    
+    Login with root and check the network IP of the board.      
 - **Related parts of our lab**        
+    `ifconfig` can be used to check the network informations.   
+    We can even telnet PTT after this step!
