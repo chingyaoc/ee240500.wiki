@@ -44,5 +44,4 @@
 - **Introduction**           
     TFTP stands for Trivial File Transfer Protocol, a simple file transfer protocol which allows a client to get from or put a file onto a remote host.
 - **Related parts of our lab**        
-     we install a tftp server on the Ubuntu host, serving kernel and Ramdisk rootfs files on the tftp server.      
-     In the first method, we download kernel and rootfs(uImage, uImage.dtb, uramdisk.img) with tftp, setting U-boot environment for internet access. 
+     we install a tftp server on the Ubuntu host, serving kernel and Ramdisk rootfs files on the tftp server. In the first method, we download kernel and rootfs(uImage, uImage.dtb, uramdisk.img) with tftp, setting U-boot environment for internet access. 
