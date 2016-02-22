@@ -5,12 +5,18 @@
 **Topics**
 ------------
 
- - Introduce Kernel and Rootfs
- - Introduce Kermit 
- - Introduce U-boot 
- - Introduce TFTP Server
+ - Booting process of an embedded system board
+ - OS kernel and file system
 
-**Introduce Kernel and Rootfs**
+**Booting process of an embedded system board**
+-------------
+- **Introduction**  
+
+- **Related parts of our lab**        
+
+
+
+**OS kernel and file system**
 -------------
 - **Introduction**    
     The **kernel** is the essential center of a computer operating system, the core that provides basic services for all other parts of the operating system.  
