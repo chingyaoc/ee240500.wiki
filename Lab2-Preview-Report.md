@@ -34,7 +34,7 @@ The second method we prepare the kernel and rootfs file system on a SD card. We 
 - **Related parts of our lab**      
     Knowing how to boot Nitrogen6X is quite important for our lab because we will keep using it in the following exp. Setting up tftp server can make our board connect with the Internet, which can be applied to many different function.
 
-- **Questions about the topic or our lab**
+- **Questions about the topic or our lab**   
     Is there any software can replace kermit?
     Is there exist any initial file system in  the board?
 
@@ -47,3 +47,5 @@ The second method we prepare the kernel and rootfs file system on a SD card. We 
 - **Related parts of our lab**        
     The first method will download kernel and ramdisk rootfs with **tftp** from the host and boot into the kernel.       
     The second method retrieve a kernel from **micro SD card** and boot with a filesystem also in micro SD.
+
+- **Questions about the topic or our lab**    
