@@ -31,9 +31,12 @@ TFTP stands for Trivial File Transfer Protocol, a simple file transfer protocol 
     4. **Introduce Another Method**   
 The second method we prepare the kernel and rootfs file system on a SD card. We need to unmounts and delete all the partition. Then create partitions again and put kernel and rootfs into SD card.
 
-- **Related parts of our lab**        
+- **Related parts of our lab**      
+    Knowing how to boot Nitrogen6X is quite important for our lab because we will keep using it in the following exp. Setting up tftp server can make our board connect with the Internet, which can be applied to many different function.
 
-
+- **Questions about the topic or our lab**
+    Is there any software can replace kermit?
+    Is there exist any initial file system in  the board?
 
 **OS kernel and file system**
 -------------
