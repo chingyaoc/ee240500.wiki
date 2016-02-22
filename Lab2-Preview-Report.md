@@ -36,7 +36,6 @@ The second method we prepare the kernel and rootfs file system on a SD card. We 
 
 - **Questions about the topic or our lab**   
     Is there any software can replace kermit?
-    Is there exist any initial file system in  the board?
 
 **OS kernel and file system**
 -------------
@@ -49,3 +48,4 @@ The second method we prepare the kernel and rootfs file system on a SD card. We 
     The second method retrieve a kernel from **micro SD card** and boot with a filesystem also in micro SD.
 
 - **Questions about the topic or our lab**    
+    Is there exist any initial file system in  the board?
