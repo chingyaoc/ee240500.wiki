@@ -1,1 +1,6 @@
-Welcome to the ee240500 wiki!
+WARNNING
+==
+YOU SHOULD NOT BE HERE IF YOU ARE NOT TA     
+ALL THE MOVEMENT WILL BE RECORD    
+
+EE240500 Embedded System Laboratory
