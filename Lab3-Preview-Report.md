@@ -22,8 +22,10 @@ Nothing speicial.
 **CMake**
 -------------
 - **Introduction**    
+CMake stands for **Cross platform make**, an open-source, cross-platform family of tools designed to build, test and package software. CMake is used to control the software compilation process using simple platform and compiler independent configuration files, and generate native makefiles and workspaces that can be used in the compiler environment of your choice.
         
 - **Related parts of our lab**        
+To cross-compile OpenCV library, we download “arm-gnueabi.toolchain.cmake” and use cmake to set auto cross-compile. Then we can cross-compile an OpenCV example, and the Makefile should use $PRJROOT=/home/ell/ell/nitrogen6x. Copy the compiled example to ” $PRJROOT/rootfs”.
 
 - **Questions about the topic or our lab**    
-    
+Why don't we use the latest version of OpenCV?
