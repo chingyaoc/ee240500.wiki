@@ -19,4 +19,4 @@
 **Schematic or flow diagram of your system**
 -------------
 midterm : accelerometer(操控載具)->host(server)->website(顯示路徑)
-final : 使用webcam顯示當前路況，並用OpenCV自動辨識停車格。規劃路線後以先前模擬好的演算法停入車位，並搭配超聲波感測與障礙物之距離以免相撞。完全停入停車格後搭配蜂鳴器告知駕駛人已成功停入車位。
+final : 使用webcam顯示當前路況空照圖，並用OpenCV自動辨識停車格。規劃路線後以先前模擬好的演算法停入車位，並搭配超聲波感測與障礙物之距離以免相撞。完全停入停車格後搭配蜂鳴器告知駕駛人已成功停入車位。
