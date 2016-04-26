@@ -29,10 +29,13 @@ Nothing speicial.
 -------------
 - **Introduction**    
 
+GPIO, stands for General-purpose input/output, is a generic pin on an integrated circuit whose behavior—including whether it is an input or output pin—is controllable by the user at run time. GPIO pins have no predefined purpose, and go unused by default. The idea is that sometimes a system integrator who is building a full system might need a handful of additional digital control lines—and having these available from a chip avoids having to arrange additional circuitry to provide them. 
 
+I2C (Inter-Integrated Circuit), pronounced I-squared-C, is a multi-master, multi-slave, single-ended, serial computer bus invented by Philips Semiconductor (now NXP Semiconductors). It is typically used for attaching lower-speed peripheral ICs to processors and microcontrollers in short-distance, intra-board communication.
 
 - **Related parts of our lab**   
 
+We can use GPIO and I2C to embedded applications (Arduino, BeagleBone, PSoC kits, Raspberry Pi, etc.). Use GPIO for reading from various environmental sensors (IR, video, temperature, 3-axis orientation, and acceleration), and for writing output to DC motors (via PWM), audio, LCD displays, or LEDs for status. Use I2C to attach lower-speed peripheral ICs to broad.
 
 - **Questions about the topic or our lab**   
 Nothing speicial.
