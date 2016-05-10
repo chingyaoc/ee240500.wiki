@@ -19,7 +19,7 @@ In this lab, we will control the motor on BOE-bot car. We can do various movemen
 - **Questions about the topic or our lab**   
 Nothing speicial.
 
-**sensors**
+**Compass sensors**
 -------------
 - **Introduction**  
 Compass sensors, made by AMR(Anisotropic Magnetic Resistance), are used to measure the Earth's magnetic field and in geophysical surveys to detect magnetic anomalies. Originally made by Honeywell Inc, compass sensors can be found in clocks, mobile phones, and other electronic devices.
