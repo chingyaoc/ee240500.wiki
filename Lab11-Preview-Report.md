@@ -23,10 +23,10 @@ Nothing special.
 **AT commands**
 -------------
 - **Introduction**   
-
+AT commands are used to control MODEMs. AT is the abbreviation for Attention. These commands come from Hayes commands that were used by the Hayes smart modems. The Hayes commands started with AT to indicate the attention from the MODEM. The dial up and wireless MODEMs (devices that involve machine to machine communication) need AT commands to interact with a computer. These include the Hayes command set as a subset, along with other extended AT commands.
 
 - **Related parts of our lab**   
-
+We will use AT commands to control the Xbee module in this lab, modifying some paramaters. 
 
 - **Questions about the topic or our lab**   
 Nothing special.
