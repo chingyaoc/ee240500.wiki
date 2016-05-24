@@ -29,10 +29,10 @@ Nothing speicial.
 **QT or GUI framework**
 -------------
 - **Introduction**  
-
+Qt is a cross-platform application framework that is widely used for developing application software that can be run on various software and hardware platforms with little or no change in the underlying codebase, while still being a native application with the capabilities and speed thereof. Qt is currently being developed both by the Qt Company, a subsidiary of Digia, and the Qt Project under open-source governance, involving individual developers and firms working to advance Qt.
 
 - **Related parts of our lab**   
-
+We will try Qt programming on openCV in this lab, doing image processing.
 
 - **Questions about the topic or our lab**   
 Nothing speicial.
