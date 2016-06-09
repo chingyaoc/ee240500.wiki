@@ -17,6 +17,10 @@
 
 ![](http://i.imgur.com/pO80TLI.png)
 
+**How to run**
+在ubuntu本機上開啟由Nitrogen6X當作server所架設的網頁，並將三軸加速器接上板子，使其能接收操控資訊。
+網頁上有按鈕可以切換模式並選擇功能。詳細資訊請見下方 flow diagram。
+
 **List of software or hardware components**
 -------------
 - **Software**   
@@ -36,3 +40,4 @@ midterm : accelerometer(操控載具)->host(Nitrogen6X)->website(顯示路徑)
 **Codes**
 -------------
 存在repository中的page資料夾，demo使用網頁為index_copy.html.
+相關javascript也寫在該html檔中。
