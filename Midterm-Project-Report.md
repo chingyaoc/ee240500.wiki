@@ -27,11 +27,12 @@
     1. Accelermeter
     2. Nitrogen6X
 
-**Schematic or flow diagram of your system**
+**Schematic & Flow Diagram**
 -------------
-midterm : accelerometer(操控載具)->host(server)->website(顯示路徑)
+midterm : accelerometer(操控載具)->host(Nitrogen6X)->website(顯示路徑)
 
+![](http://i.imgur.com/VT3qQYN.png)
 
 **Codes**
 -------------
-Mainly in the **page** directory.
+存在repository中的page資料夾，demo使用網頁為index_copy.html.
