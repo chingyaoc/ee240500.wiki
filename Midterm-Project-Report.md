@@ -26,6 +26,109 @@
 完成駕駛後可以選擇重播模式觀看前一次的停車記錄。
 詳細資訊請見下方 flow diagram。
 
+**Implementation Details**
+-------------
+**1  How to handle informations from 3-Axis Accelerometer?**     
+在function keypress_handler中，我分別對三個不同的旋轉角度(d1,d2,d3)設定臨界值     
+一但超過臨界值車子便會依照設定行動。```car.speed```是車子的速度，```car.wheelAngle```是前輪的旋轉角度。   
+而d4則是代表三軸加速器上的壓力測量器，感測到壓力時便會執行煞車的程序。
+```
+function keypress_handler(d1, d2, d3, d4){
+  if (d4[10] > 0.3)
+  {
+      carBreak = true;
+      car.speed = 0;
+  }
+  else if(d2[10] < -2500)
+  {
+      rotateRight = true;
+      if(car.wheelAngle < car.wheelMaxAngle)
+         car.wheelAngle = car.wheelAngle+car.wheelRotationStep;
+  }
+  else if(d2[10] > 2500)
+  {
+      rotateLeft = true;
+      if(car.wheelAngle > -car.wheelMaxAngle)
+         car.wheelAngle = car.wheelAngle-car.wheelRotationStep;
+  }
+  else if(d1[10] >  2000)
+  {
+      accelerate = true;
+      car.speed = 1.5;
+  }
+  else if(d1[10] < -2000)
+  {
+      decelerate = true;
+      car.speed = -1.5;
+  }
+  else{
+      carBreak = true;
+      if(car.speed > 1 )
+      {
+          car.speed -= 1;
+      }
+      else if(car.speed < -1)
+      {
+          car.speed += 1;
+      }
+      else 
+      {
+	  car.speed = 0;
+      }
+  }
+}
+```
+
+**2  Mode Selection**     
+我用```form```去implement網頁中的旋轉鈕。
+此網頁總共有三個form，分別選擇地圖，教學模式開關和重播模式。
+下面為教學模式開關之範例code。
+```
+<form name="form2">
+  <select name="mode">
+    <option value="teach">Teaching Mode</option>
+    <option value="self">Selfdriving Mode</option>
+  </select>
+</form>
+```
+
+**3  Implement Replay Mode**    
+由於javascript的陣列可以自動allocate新的值，因此我便initialize一個空的陣列以供儲存歷史資訊。
+```
+var speed_memory = [];
+var angle_memory = [];
+var memoryCounter = 0;
+var replayCount = 0;
+```
+
+若選擇的是即時駕駛模式，```speed_memory```和```angle_memory```會自動根據```memoryCounter```為時間軸紀錄當前操作。
+若為重播模式，則會根據```replayCount```來重複進行前一次的操作。重新駕駛後會洗掉過去的紀錄。
+```
+if(form == "realtime"){
+    GetJsonData();
+    memoryCounter += 1;
+    speed_memory[memoryCounter] = car.speed;
+    angle_memory[memoryCounter] = car.wheelAngle;
+    keypress_handler(d1, d2, d3, d4);
+}
+else if(form == "replay") {
+    replayCount += 1;
+    if(replayCount < speed_memory.length) {
+    car.speed = speed_memory[replayCount];
+    car.wheelAngle = angle_memory[replayCount];
+}
+```
+
+**4  Draw the Map and Path**   
+地圖和路徑的繪製都是用canvas所畫，詳細內容可以參考repository中的```Midterm/index.html```。
+```
+var canvas = document.createElement('canvas');
+var w = canvas.width = 900;
+var h = canvas.height = 1050;
+var c = canvas.getContext('2d');
+document.body.appendChild(canvas);
+```
+
 **List of software or hardware components**
 -------------
 - **Software**   
