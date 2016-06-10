@@ -28,6 +28,9 @@
 
 **Implementation Details**
 -------------
+有關HTML和javascript的編程基本上都是參考網路上的API所寫成，並將其與原本的```sensors-RGraph.html```結合，
+使其能接收關於三軸加速器的資訊。為了獲得壓力資訊我也有修改```kl25_sensors.c```，以下簡單介紹主要功能的實作過程。
+
 **1  How to handle informations from 3-Axis Accelerometer?**     
 在function keypress_handler中，我分別對三個不同的旋轉角度(d1,d2,d3)設定臨界值     
 一但超過臨界值車子便會依照設定行動。```car.speed```是車子的速度，```car.wheelAngle```是前輪的旋轉角度。   
