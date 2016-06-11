@@ -79,36 +79,42 @@ if(count==1){
 }
 ```
 
-**4  Draw the Map and Path**   
-地圖和路徑的繪製都是用canvas所畫，詳細內容可以參考repository中的```Midterm/index.html```。
+**4  Boe-Bot Robot Control**   
+改良自Lab11的code，使其能接收來自Nitrogen6X的字元。      
+再根據不同字元進行相對應的操作。像'1'所對應的就是前進。     
 ```
-var canvas = document.createElement('canvas');
-var w = canvas.width = 900;
-var h = canvas.height = 1050;
-var c = canvas.getContext('2d');
-document.body.appendChild(canvas);
+case '1':
+    servo_speed(18, -20); 
+    servo_speed(19, 20); 
+    pause(500);
+    break;
 ```
+此外Boe-Bot也會由超聲波感測和求婚對象的距離，一但小於設定值，便切換至求婚模式，播放求婚歌曲。
+```
+// distance
+distance = ping_cm(17);
+// music play
+music(ch);
+```
+
 
 **List of software or hardware components**
 -------------
 - **Software**   
-    1. JavaScript
-    2. HTML
-    3. OpenCV (final)
+    1. Simple IDE
+    2. Qt
+    3. OpenCV 
 - **Hardware**
-    1. Accelermeter
+    1. Boe-Bot Robot
     2. Nitrogen6X
 
 **Schematic & Flow Diagram**
 -------------
-midterm : accelerometer(操控載具)->host(Nitrogen6X)->website(顯示路徑)
 
-![](http://i.imgur.com/VT3qQYN.png)
 
 **Codes**
 -------------
-存在repository中的Final資料夾，demo使用網頁為index.html.
-相關javascript也寫在該html檔中。若尚未連接三軸加速器網頁會顯示警告訊息。
+存在repository中的Final資料夾，車子的code存於Propeller-Boe-Bot-Receiver，Qt的code存在Qt-opencv。
 
 **Reference**
 -------------
