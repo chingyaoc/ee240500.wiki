@@ -42,12 +42,15 @@ SOURCES += ImageCapture.cpp \
     xbee.cpp
 ```      
       
-**2  Gesture Recognition*      
+**2  Gesture Recognition**      
 首先我們先設定roi (Region of Interest)，設定一個矩形以供手勢偵測。      
-我將畫面設定在左上方偏中間。
+我將畫面設定在左上方偏中間，然後我們將其轉成灰階，方便辨識。   
 ```
 Rect roi(340,100,270,270);
+img_roi=img(roi);
+cvtColor(img_roi,img_gray,CV_RGB2GRAY);
 ```
+接著我們使用```findContours```
 
 **3  Implement Replay Mode**    
 由於javascript的陣列可以自動allocate新的值，因此我便initialize一個空的陣列以供儲存歷史資訊。
