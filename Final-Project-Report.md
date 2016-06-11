@@ -3,7 +3,7 @@
 使用webcam偵測手部並搭配Open CV辨認手勢(Gesture Recognition)，並依據手勢操作自走車。    
 不同的手勢會有不同的功能，Ex 直走轉彎，原地旋轉，自動停車。   
 機器人搭載超聲波偵測功能，當走到求婚對象前，會自動播放選定之求婚歌曲，不同手勢可以操控不同的歌曲。
-
+![](http://i.imgur.com/6pEzs2j.jpg)
 **How to run**
 ----------------
 由於經過多次嘗試，直接在跑程式Nitrogen6X並不能直接開啟window和webcam。   
