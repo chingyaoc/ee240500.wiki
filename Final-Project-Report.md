@@ -54,33 +54,28 @@ cvtColor(img_roi,img_gray,CV_RGB2GRAY);
 ```
 threshold(img_gray,img_threshold,0,255,THRESH_BINARY_INV+THRESH_OTSU);
 findContours(img_threshold,contours,hierarchy,CV_RETR_EXTERNAL,CV_CHAIN_APPROX_SIMPLE,Point());
-```
+```    
 
+然後我們使用```convexityDefects```來計算輪廓缺陷，代表手指與手指間的空隙。
+```
+convexityDefects(contours[i],hull[i],defects[i]);
+```
+一但其大於我們所設定的值，我們便知道該處代表兩根手指的分界點。    
+藉由此種方式我們能夠推算目前roi中手指的數目。
 
-**3  Implement Replay Mode**    
-由於javascript的陣列可以自動allocate新的值，因此我便initialize一個空的陣列以供儲存歷史資訊。
-```
-var speed_memory = [];
-var angle_memory = [];
-var memoryCounter = 0;
-var replayCount = 0;
-```
+![](http://i.imgur.com/kpaTxFK.png)
 
-若選擇的是即時駕駛模式，```speed_memory```和```angle_memory```會自動根據```memoryCounter```為時間軸紀錄當前操作。
-若為重播模式，則會根據```replayCount```來重複進行前一次的操作。重新駕駛後會洗掉過去的紀錄。
+**3  XBee control**    
+首先我們必須先將xbee讀入(記得```#include "xbee.h"```)。
 ```
-if(form == "realtime"){
-    GetJsonData();
-    memoryCounter += 1;
-    speed_memory[memoryCounter] = car.speed;
-    angle_memory[memoryCounter] = car.wheelAngle;
-    keypress_handler(d1, d2, d3, d4);
-}
-else if(form == "replay") {
-    replayCount += 1;
-    if(replayCount < speed_memory.length) {
-    car.speed = speed_memory[replayCount];
-    car.wheelAngle = angle_memory[replayCount];
+xbee = new Xbee("/dev/ttyUSB0");
+```
+接著根據不同的手勢傳送不同的字元
+```
+if(count==1){
+    strcpy(a, "1 ONE");
+    xbee->setDir('1');
+    xbee->start();
 }
 ```
 
