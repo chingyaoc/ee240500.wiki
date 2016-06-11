@@ -20,68 +20,33 @@
 有關HTML和javascript的編程基本上都是參考網路上的API所寫成，並將其與原本的```sensors-RGraph.html```結合，
 使其能接收關於三軸加速器的資訊。為了獲得壓力資訊我也有修改```kl25_sensors.c```，以下簡單介紹主要功能的實作過程。
 
-**1  How to handle informations from 3-Axis Accelerometer?**     
-在function keypress_handler中，我分別對三個不同的旋轉角度(d1,d2,d3)設定臨界值     
-一但超過臨界值車子便會依照設定行動。```car.speed```是車子的速度，```car.wheelAngle```是前輪的旋轉角度。   
-而d4則是代表三軸加速器上的壓力測量器，感測到壓力時便會執行煞車的程序。
-```
-function keypress_handler(d1, d2, d3, d4){
-  if (d4[10] > 0.3)
-  {
-      carBreak = true;
-      car.speed = 0;
-  }
-  else if(d2[10] < -2500)
-  {
-      rotateRight = true;
-      if(car.wheelAngle < car.wheelMaxAngle)
-         car.wheelAngle = car.wheelAngle+car.wheelRotationStep;
-  }
-  else if(d2[10] > 2500)
-  {
-      rotateLeft = true;
-      if(car.wheelAngle > -car.wheelMaxAngle)
-         car.wheelAngle = car.wheelAngle-car.wheelRotationStep;
-  }
-  else if(d1[10] >  2000)
-  {
-      accelerate = true;
-      car.speed = 1.5;
-  }
-  else if(d1[10] < -2000)
-  {
-      decelerate = true;
-      car.speed = -1.5;
-  }
-  else{
-      carBreak = true;
-      if(car.speed > 1 )
-      {
-          car.speed -= 1;
-      }
-      else if(car.speed < -1)
-      {
-          car.speed += 1;
-      }
-      else 
-      {
-	  car.speed = 0;
-      }
-  }
-}
-```
+**1  How to run openCV in Qt?**     
+起初嘗試將影像的處理擺在```ImageProcess.cpp```中(見下圖)，然而這樣會衍伸兩個問題。   
+1. 顯示速度     
+若在```ImageProcess.cpp```中進行影像處理，在經過實測後會發現整體系統會延遲約兩秒。    
+2. 視窗切換     
+由於```mainWindow```和```subWindow``` ui上的不同，在進行切換時會遇到技術上的問題。    
+因此無法及時在Nitrogen6X的螢幕上顯示當前的手勢預測結果。
 
-**2  Mode Selection**     
-我用```form```去implement網頁中的旋轉鈕。
-此網頁總共有三個form，分別選擇地圖，教學模式開關和重播模式。
-下面為教學模式開關之範例code。
 ```
-<form name="form2">
-  <select name="mode">
-    <option value="teach">Teaching Mode</option>
-    <option value="self">Selfdriving Mode</option>
-  </select>
-</form>
+HEADERS += ImageCapture.h ImageProcess.h \
+    mainWindow.h \
+    xbee.h
+FORMS += \
+    subwindow.ui \
+    mainwindow.ui
+SOURCES += ImageCapture.cpp \
+           ImageProcess.cpp \
+           main.cpp \
+    mainWindow.cpp \
+    xbee.cpp
+```      
+      
+**2  Gesture Recognition*      
+首先我們先設定roi (Region of Interest)，設定一個矩形以供手勢偵測。      
+我將畫面設定在左上方偏中間。
+```
+Rect roi(340,100,270,270);
 ```
 
 **3  Implement Replay Mode**    
@@ -139,5 +104,9 @@ midterm : accelerometer(操控載具)->host(Nitrogen6X)->website(顯示路徑)
 
 **Codes**
 -------------
-存在repository中的Midterm資料夾，demo使用網頁為index.html.
+存在repository中的Final資料夾，demo使用網頁為index.html.
 相關javascript也寫在該html檔中。若尚未連接三軸加速器網頁會顯示警告訊息。
+
+**Reference**
+-------------
+gesture recognition: https://github.com/AmeyCaps/hand-gesture-recognition-opencv
