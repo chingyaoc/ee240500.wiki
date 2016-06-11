@@ -150,5 +150,5 @@ midterm : accelerometer(操控載具)->host(Nitrogen6X)->website(顯示路徑)
 
 **Codes**
 -------------
-存在repository中的page資料夾，demo使用網頁為index.html.
+存在repository中的Midterm資料夾，demo使用網頁為index.html.
 相關javascript也寫在該html檔中。若尚未連接三軸加速器網頁會顯示警告訊息。
