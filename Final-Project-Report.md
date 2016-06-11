@@ -50,7 +50,12 @@ Rect roi(340,100,270,270);
 img_roi=img(roi);
 cvtColor(img_roi,img_gray,CV_RGB2GRAY);
 ```
-接著我們使用```findContours```
+接著我們使用```threshold```進行segmentation，在經由 ```findContours```找出輪廓。
+```
+threshold(img_gray,img_threshold,0,255,THRESH_BINARY_INV+THRESH_OTSU);
+findContours(img_threshold,contours,hierarchy,CV_RETR_EXTERNAL,CV_CHAIN_APPROX_SIMPLE,Point());
+```
+
 
 **3  Implement Replay Mode**    
 由於javascript的陣列可以自動allocate新的值，因此我便initialize一個空的陣列以供儲存歷史資訊。
